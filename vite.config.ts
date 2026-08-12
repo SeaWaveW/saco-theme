@@ -25,7 +25,8 @@ export default defineConfig({
             include: ['src'],
             outDir: 'es',
             entryRoot: 'src',
-            rollupTypes: true,
+            // 不要 rollup 成 ObjectPlugin，否则 app.use 与 Plugin 联合类型不兼容
+            rollupTypes: false,
             tsconfigPath: path.resolve(__dirname, 'tsconfig.json'),
         }),
     ],

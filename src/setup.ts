@@ -35,11 +35,14 @@ const themeChannel =
  * export const { themePlugin, useTheme } = createThemePlugin<ThemeColors>()
  * app.use(themePlugin, { themeColors })
  */
-export function createThemePlugin<Colors extends Record<string, string> = Record<string, string>>() {
+export function createThemePlugin<Colors extends Record<string, string> = Record<string, string>>(): {
+    /** 元组泛型对齐 `app.use` 的 `Plugin<Options extends unknown[]>` 重载 */
+    themePlugin: Plugin<[ThemePluginOptions]>
+    useTheme: () => ThemeContext<Colors>
+} {
     const themeKey: InjectionKey<ThemeContext<Colors>> = Symbol('saco-theme')
 
-    const themePlugin: Plugin<[ThemePluginOptions]> = {
-        install(_app: App, options: ThemePluginOptions) {
+    const install = (_app: App, options: ThemePluginOptions): void => {
             if (!options?.themeColors) {
                 throw new Error('[saco-theme] options.themeColors is required')
             }
@@ -142,8 +145,10 @@ export function createThemePlugin<Colors extends Record<string, string> = Record
                 darkModeMediaQuery?.removeEventListener('change', onSystemChange)
                 themeChannel?.removeEventListener('message', onChannelMessage)
             })
-        },
     }
+
+    // FunctionPlugin：可调用 + 带 install，满足 Plugin = FunctionPlugin | ObjectPlugin
+    const themePlugin = Object.assign(install, { install }) as Plugin<[ThemePluginOptions]>
 
     const useTheme = () => {
         const theme = inject(themeKey)
