@@ -1,0 +1,59 @@
+{
+  "name": "@saco/theme",
+  "version": "1.0.0",
+  "author": "seawavew",
+  "homepage": "https://github.com/seawavew/saco-theme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seawavew/saco-theme.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "saco",
+    "seawavew",
+    "saco-theme",
+    "theme",
+    "vue",
+    "light",
+    "dark",
+    "system",
+    "follow",
+    "cross-tab",
+    "sync"
+  ],
+  "description": "Vue 3 theme plugin (light/dark, system follow, cross-tab sync) for saco",
+  "type": "module",
+  "main": "./lib/index.cjs",
+  "module": "./es/index.mjs",
+  "types": "./es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.mjs",
+      "require": "./lib/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "es",
+    "lib",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "typescript": "~5.9.3",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4",
+    "vue": "^3.5.41"
+  },
+  "scripts": {
+    "build": "vite build",
+    "build:check": "tsc --noEmit -p tsconfig.json",
+    "dev": "vite build --watch",
+    "prepublishOnly": "pnpm run build"
+  }
+}
