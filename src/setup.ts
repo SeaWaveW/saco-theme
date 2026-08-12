@@ -33,7 +33,7 @@ const themeChannel =
  * @example
  * import type { ThemeColors } from '@/theme/module/types'
  * export const { themePlugin, useTheme } = createThemePlugin<ThemeColors>()
- * app.use(themePlugin, { themeColors: import.meta.glob('./module/*.json') })
+ * app.use(themePlugin, { themeColors })
  */
 export function createThemePlugin<Colors extends Record<string, string> = Record<string, string>>() {
     const themeKey: InjectionKey<ThemeContext<Colors>> = Symbol('saco-theme')
@@ -89,9 +89,10 @@ export function createThemePlugin<Colors extends Record<string, string> = Record
             watch(
                 () => themeTypeRef.value,
                 (newVal) => {
+                    // 跟随系统时也要改 html，否则 CSS 变量不切换；仅跳过 cookie / 广播
+                    documentAttr.setThemeAttr(newVal)
                     if (systemFlag || followSystemThemeRef.value) return
                     themeCookie.setThemeCookie(newVal)
-                    documentAttr.setThemeAttr(newVal)
                     themeChannel?.postMessage({ type: 'theme', value: newVal } satisfies ThemeMessage)
                 },
             )
@@ -129,6 +130,8 @@ export function createThemePlugin<Colors extends Record<string, string> = Record
             const onChannelMessage = (e: MessageEvent<ThemeMessage>) => {
                 const { type, value } = e.data
                 if (type === 'theme') {
+                    // 本页跟随系统时忽略其它标签的手动主题，避免被带跑
+                    if (followSystemThemeRef.value) return
                     themeTypeRef.value = value
                 } else if (type === 'followSystemTheme') {
                     followSystemThemeRef.value = value
@@ -150,5 +153,5 @@ export function createThemePlugin<Colors extends Record<string, string> = Record
         return theme
     }
 
-    return { themePlugin, useTheme, themeKey }
+    return { themePlugin, useTheme }
 }
