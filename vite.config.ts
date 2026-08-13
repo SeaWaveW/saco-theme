@@ -25,30 +25,36 @@ export default defineConfig({
             include: ['src'],
             outDir: 'es',
             entryRoot: 'src',
-            // 不要 rollup 成 ObjectPlugin，否则 app.use 与 Plugin 联合类型不兼容
             rollupTypes: false,
             tsconfigPath: path.resolve(__dirname, 'tsconfig.json'),
         }),
     ],
     build: {
         lib: {
-            entry: path.resolve(__dirname, 'src/index.ts'),
-            name: 'SacoTheme',
+            entry: {
+                index: path.resolve(__dirname, 'src/index.ts'),
+                vue: path.resolve(__dirname, 'src/vue.ts'),
+                react: path.resolve(__dirname, 'src/react.ts'),
+            },
             formats: ['es', 'cjs'],
         },
         rollupOptions: {
-            external: ['vue'],
+            external: ['vue', 'react'],
             output: [
                 {
                     format: 'es',
                     dir: 'es',
-                    entryFileNames: 'index.mjs',
+                    preserveModules: true,
+                    preserveModulesRoot: 'src',
+                    entryFileNames: '[name].mjs',
                     exports: 'named',
                 },
                 {
                     format: 'cjs',
                     dir: 'lib',
-                    entryFileNames: 'index.cjs',
+                    preserveModules: true,
+                    preserveModulesRoot: 'src',
+                    entryFileNames: '[name].cjs',
                     exports: 'named',
                 },
             ],

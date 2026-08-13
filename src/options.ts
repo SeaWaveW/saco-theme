@@ -1,9 +1,7 @@
-import type { PluginOptions, ThemeType, FollowSystemTheme } from './types'
+import type { ThemeOptions } from './types'
 
-/** 默认配置项（themeColors 需业务在 app.use 时传入） */
-export const DEFAULT_OPTIONS: Omit<PluginOptions, 'themeColors'> & {
-    themeColors: PluginOptions['themeColors'] | null
-} = {
+/** 默认配置项（colors 可选） */
+export const DEFAULT_OPTIONS: ThemeOptions = {
     /** cookie 配置 */
     cookieAttr: 'path=/; max-age=31536000; SameSite=Lax',
     /** 主题类型 cookie 名称 */
@@ -18,6 +16,6 @@ export const DEFAULT_OPTIONS: Omit<PluginOptions, 'themeColors'> & {
     themeAttrName: 'data-theme-type',
     /** 跟随系统主题 html 属性名称 */
     systemAttrName: 'data-system-theme',
-    /** 主题颜色列表 */
-    themeColors: null,
+    /** 色表来源 */
+    colors: null,
 }

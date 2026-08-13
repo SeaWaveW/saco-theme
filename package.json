@@ -1,6 +1,6 @@
 {
   "name": "@saco/theme",
-  "version": "1.0.2",
+  "version": "2.0.3",
   "author": "seawavew",
   "homepage": "https://github.com/seawavew/saco-theme",
   "repository": {
@@ -13,18 +13,15 @@
   },
   "keywords": [
     "saco",
-    "seawavew",
-    "saco-theme",
     "theme",
     "vue",
+    "react",
     "light",
     "dark",
     "system",
-    "follow",
-    "cross-tab",
-    "sync"
+    "proxy"
   ],
-  "description": "Vue 3 theme plugin (light/dark, system follow, cross-tab sync) for saco",
+  "description": "Theme runtime: core (Proxy) + Vue / React adapters",
   "type": "module",
   "main": "./lib/index.cjs",
   "module": "./es/index.mjs",
@@ -35,7 +32,23 @@
       "import": "./es/index.mjs",
       "require": "./lib/index.cjs"
     },
+    "./vue": {
+      "types": "./es/vue.d.ts",
+      "import": "./es/vue.mjs",
+      "require": "./lib/vue.cjs"
+    },
+    "./react": {
+      "types": "./es/react.d.ts",
+      "import": "./es/react.mjs",
+      "require": "./lib/react.cjs"
+    },
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "vue": ["./es/vue.d.ts"],
+      "react": ["./es/react.d.ts"]
+    }
   },
   "files": [
     "es",
@@ -44,10 +57,21 @@
   ],
   "sideEffects": false,
   "peerDependencies": {
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^24.13.2",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
     "typescript": "~5.9.3",
     "vite": "^6.3.5",
     "vite-plugin-dts": "^4.5.4",
